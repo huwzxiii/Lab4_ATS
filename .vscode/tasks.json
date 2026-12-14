@@ -1,0 +1,44 @@
+{
+  // Кнопки запуску: Terminal → Run Task
+  "version": "2.0.0",
+  "tasks": [
+    // Відкрити тест-план у графічному JMeter (3 користувачі, для показу)
+    {
+      "label": "JMeter: відкрити тест-план у GUI",
+      "type": "shell",
+      "command": "jmeter -q config/lab4.properties -t test-plans/stylus_load_test.jmx -Jusers=3 -Jrampup=3 -Jloops=1",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "silent", "panel": "dedicated" }
+    },
+    // Три види тестів: smoke = 1 користувач, load = 10, peak = 30
+    {
+      "label": "JMeter: smoke test (1 користувач)",
+      "type": "shell",
+      "command": "./scripts/run_test.sh smoke",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "JMeter: load test (10 користувачів)",
+      "type": "shell",
+      "command": "./scripts/run_test.sh load",
+      "problemMatcher": [],
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "JMeter: peak test (30 користувачів)",
+      "type": "shell",
+      "command": "./scripts/run_test.sh peak",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    // Відкрити HTML-звіт останнього тесту в браузері
+    {
+      "label": "JMeter: відкрити останній HTML-звіт",
+      "type": "shell",
+      "command": "open report/latest/index.html",
+      "problemMatcher": []
+    }
+  ]
+}
